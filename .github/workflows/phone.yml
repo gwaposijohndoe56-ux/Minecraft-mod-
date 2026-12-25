@@ -16,6 +16,11 @@ jobs:
         run: |
           set -o pipefail
           gradle build --stacktrace 2>&1 | tee build.log
+      - name: Start a test server
+        if: vars.ACCEPT_MINECRAFT_EULA == 'true'
+        working-directory: project
+        env: { ACCEPT_MINECRAFT_EULA: 'true' }
+        run: bash tools/smoke_server.sh
       - name: Show errors
         if: failure()
         run: |
